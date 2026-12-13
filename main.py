@@ -97,6 +97,10 @@ def handle_group(message):
         return
 
     command = text.split()[0].split("@")[0].lower()
+    if command == "/ping":
+        bot.send(chat_id, "pong")
+        return
+
     if command in {"/start", "/help"}:
         bot.send(
             chat_id,
@@ -133,6 +137,9 @@ def handle_private(message):
     chat_id = message.get("chat", {}).get("id")
     tg_id = message.get("from", {}).get("id")
     text = (message.get("text") or "").strip()
+    if text == "/ping":
+        bot.send(chat_id, "pong")
+        return
     if text == "/learn":
         style = summarize_style(tg_id)
         if not style:
