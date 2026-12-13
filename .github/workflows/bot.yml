@@ -3,7 +3,7 @@ name: replyly-bot
 on:
   workflow_dispatch:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "0 */6 * * *"
 
 concurrency:
   group: replyly-bot
@@ -12,7 +12,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,4 +32,4 @@ jobs:
           GIGACHAT_CREDENTIALS: ${{ secrets.GIGACHAT_CREDENTIALS }}
           GIGACHAT_SCOPE: GIGACHAT_API_PERS
           DATA_DIR: ./data
-        run: timeout 300 python main.py || true
+        run: timeout 21000 python main.py || true
