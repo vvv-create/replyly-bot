@@ -69,8 +69,8 @@ def summarize_style(tg_id):
         from gigachat.models import Chat, Messages, MessagesRole
 
         prompt = (
-            "ÐÐ¸Ð¶Ðµ Ð¼Ð¾Ð¸ ÑÐ¾Ð¾Ð±Ñ‰ÐµÐ½Ð¸Ñ Ð¸Ð· Ñ‡Ð°Ñ‚Ð¾Ð². ÐžÐ¿Ð¸ÑˆÐ¸ Ð¼Ð¾Ð¹ ÑÑ‚Ð¸Ð»ÑŒ Ð¾Ð±Ñ‰ÐµÐ½Ð¸Ñ Ð² Ð´Ð²ÑƒÑ…-Ñ‚Ñ€Ñ‘Ñ… Ð¿Ñ€ÐµÐ´Ð»Ð¾Ð¶ÐµÐ½Ð¸ÑÑ…: "
-            "Ñ‚Ð¾Ð½, Ð´Ð»Ð¸Ð½Ð° Ñ„Ñ€Ð°Ð·, ÑÐ¼Ð¾Ð´Ð·Ð¸, Ñ…Ð°Ñ€Ð°ÐºÑ‚ÐµÑ€Ð½Ñ‹Ðµ ÑÐ»Ð¾Ð²ÐµÑ‡ÐºÐ¸. Ð‘ÐµÐ· ÑÐ¿Ð¸ÑÐºÐ¾Ð² Ð¸ Ð±ÐµÐ· Ð¿Ñ€Ð¸Ð¼ÐµÑ€Ð¾Ð².\n\n"
+            "\u041d\u0438\u0436\u0435 \u043c\u043e\u0438 \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u044f \u0438\u0437 \u0447\u0430\u0442\u043e\u0432. \u041e\u043f\u0438\u0448\u0438 \u043c\u043e\u0439 \u0441\u0442\u0438\u043b\u044c \u043e\u0431\u0449\u0435\u043d\u0438\u044f \u0432 \u0434\u0432\u0443\u0445-\u0442\u0440\u0451\u0445 \u043f\u0440\u0435\u0434\u043b\u043e\u0436\u0435\u043d\u0438\u044f\u0445: "
+            "\u0442\u043e\u043d, \u0434\u043b\u0438\u043d\u0430 \u0444\u0440\u0430\u0437, \u044d\u043c\u043e\u0434\u0437\u0438, \u0445\u0430\u0440\u0430\u043a\u0442\u0435\u0440\u043d\u044b\u0435 \u0441\u043b\u043e\u0432\u0435\u0447\u043a\u0438. \u0411\u0435\u0437 \u0441\u043f\u0438\u0441\u043a\u043e\u0432 \u0438 \u0431\u0435\u0437 \u043f\u0440\u0438\u043c\u0435\u0440\u043e\u0432.\n\n"
             + "\n".join(samples)
         )
         resp = client.chat(
@@ -91,7 +91,7 @@ def handle_group(message):
     chat_id = chat.get("id")
     author = message.get("from", {})
     tg_id = author.get("id")
-    name = author.get("first_name") or author.get("username") or "ÐšÑ‚Ð¾-Ñ‚Ð¾"
+    name = author.get("first_name") or author.get("username") or "\u041a\u0442\u043e-\u0442\u043e"
     text = (message.get("text") or "").strip()
     if not text or author.get("is_bot"):
         return
@@ -100,8 +100,8 @@ def handle_group(message):
     if command in {"/start", "/help"}:
         bot.send(
             chat_id,
-            "Ð”Ð¾Ð±Ð°Ð²ÑŒ Ð¼ÐµÐ½Ñ Ð² Ñ‡Ð°Ñ‚ Ð¸ Ð²ÐºÐ»ÑŽÑ‡Ð¸ privacy off Ð² @BotFather â€” Ñ Ñ‡Ð¸Ñ‚Ð°ÑŽ ÑÐ¾Ð¾Ð±Ñ‰ÐµÐ½Ð¸Ñ "
-            "Ð¸ Ð¿Ð¾ ÑƒÐ¿Ð¾Ð¼Ð¸Ð½Ð°Ð½Ð¸ÑŽ " + MENTION + " Ð¿Ð¾Ð´ÑÐºÐ°Ð·Ñ‹Ð²Ð°ÑŽ, Ñ‡Ñ‚Ð¾ Ð¾Ñ‚Ð²ÐµÑ‚Ð¸Ñ‚ÑŒ.",
+            "\u0414\u043e\u0431\u0430\u0432\u044c \u043c\u0435\u043d\u044f \u0432 \u0447\u0430\u0442 \u0438 \u0432\u043a\u043b\u044e\u0447\u0438 privacy off \u0432 @BotFather \u2014 \u044f \u0447\u0438\u0442\u0430\u044e \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u044f "
+            "\u0438 \u043f\u043e \u0443\u043f\u043e\u043c\u0438\u043d\u0430\u043d\u0438\u044e " + MENTION + " \u043f\u043e\u0434\u0441\u043a\u0430\u0437\u044b\u0432\u0430\u044e, \u0447\u0442\u043e \u043e\u0442\u0432\u0435\u0442\u0438\u0442\u044c.",
         )
         return
 
@@ -115,7 +115,7 @@ def handle_group(message):
 
     clean = text.replace(MENTION, "").strip()
     if len(clean) < 3:
-        bot.send(chat_id, "ÐÐ°Ð¿Ð¸ÑˆÐ¸ Ð¿Ð¾ÑÐ»Ðµ ÑƒÐ¿Ð¾Ð¼Ð¸Ð½Ð°Ð½Ð¸Ñ, Ñ‡Ñ‚Ð¾ Ð½ÑƒÐ¶Ð½Ð¾ Ð¾Ñ‚Ð²ÐµÑ‚Ð¸Ñ‚ÑŒ.")
+        bot.send(chat_id, "\u041d\u0430\u043f\u0438\u0448\u0438 \u043f\u043e\u0441\u043b\u0435 \u0443\u043f\u043e\u043c\u0438\u043d\u0430\u043d\u0438\u044f, \u0447\u0442\u043e \u043d\u0443\u0436\u043d\u043e \u043e\u0442\u0432\u0435\u0442\u0438\u0442\u044c.")
         return
 
     profile = bot.get_user(tg_id)
@@ -123,7 +123,7 @@ def handle_group(message):
     source = context if context else clean
     variants, error = bot.ask_model(source, profile["tone"] or "friendly", profile["style"] or "")
     if variants is None:
-        bot.send(chat_id, "ÐÐµ Ð¿Ð¾Ð»ÑƒÑ‡Ð¸Ð»Ð¾ÑÑŒ ÑÐ³ÐµÐ½ÐµÑ€Ð¸Ñ€Ð¾Ð²Ð°Ñ‚ÑŒ Ð¾Ñ‚Ð²ÐµÑ‚, Ð¿Ð¾Ð¿Ñ€Ð¾Ð±ÑƒÐ¹ ÐµÑ‰Ñ‘ Ñ€Ð°Ð· Ñ‡ÐµÑ€ÐµÐ· Ð¼Ð¸Ð½ÑƒÑ‚Ñƒ.")
+        bot.send(chat_id, "\u041d\u0435 \u043f\u043e\u043b\u0443\u0447\u0438\u043b\u043e\u0441\u044c \u0441\u0433\u0435\u043d\u0435\u0440\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u043e\u0442\u0432\u0435\u0442, \u043f\u043e\u043f\u0440\u043e\u0431\u0443\u0439 \u0435\u0449\u0451 \u0440\u0430\u0437 \u0447\u0435\u0440\u0435\u0437 \u043c\u0438\u043d\u0443\u0442\u0443.")
         return
     bot.add_history(tg_id, source, "\n".join(variants))
     bot.send(chat_id, bot.format_result(variants, profile["tone"] or "friendly"))
@@ -138,12 +138,12 @@ def handle_private(message):
         if not style:
             bot.send(
                 chat_id,
-                "ÐŸÐ¾ÐºÐ° Ð¼Ð°Ð»Ð¾ Ð´Ð°Ð½Ð½Ñ‹Ñ…: Ð½Ð°Ð¿Ð¸ÑˆÐ¸ Ð¼Ð½Ðµ 5â€“10 ÑÐ²Ð¾Ð¸Ñ… ÑÐ¾Ð¾Ð±Ñ‰ÐµÐ½Ð¸Ð¹ Ð¸Ð»Ð¸ Ð´Ð¾Ð±Ð°Ð²ÑŒ Ð¼ÐµÐ½Ñ Ð² Ñ‡Ð°Ñ‚ "
-                "Ñ privacy off, Ñ‡Ñ‚Ð¾Ð±Ñ‹ Ñ ÑÐ¾Ð±Ñ€Ð°Ð» Ð¼Ð°Ð½ÐµÑ€Ñƒ.",
+                "\u041f\u043e\u043a\u0430 \u043c\u0430\u043b\u043e \u0434\u0430\u043d\u043d\u044b\u0445: \u043d\u0430\u043f\u0438\u0448\u0438 \u043c\u043d\u0435 5\u201310 \u0441\u0432\u043e\u0438\u0445 \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0439 \u0438\u043b\u0438 \u0434\u043e\u0431\u0430\u0432\u044c \u043c\u0435\u043d\u044f \u0432 \u0447\u0430\u0442 "
+                "\u0441 privacy off, \u0447\u0442\u043e\u0431\u044b \u044f \u0441\u043e\u0431\u0440\u0430\u043b \u043c\u0430\u043d\u0435\u0440\u0443.",
             )
             return
         bot.set_user_field(tg_id, "style", style)
-        bot.send(chat_id, "Ð—Ð°Ð¿Ð¾Ð¼Ð½Ð¸Ð» Ð¼Ð°Ð½ÐµÑ€Ñƒ Ð¾Ð±Ñ‰ÐµÐ½Ð¸Ñ:\n" + style, bot.MAIN_KB)
+        bot.send(chat_id, "\u0417\u0430\u043f\u043e\u043c\u043d\u0438\u043b \u043c\u0430\u043d\u0435\u0440\u0443 \u043e\u0431\u0449\u0435\u043d\u0438\u044f:\n" + style, bot.MAIN_KB)
         return
     return _private_handler(message)
 
